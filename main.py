@@ -28,5 +28,6 @@ def main():
 
     print(f"Сохранено. Новых: {new_count}, всего в базе: {total}")
 
+
 if __name__ == "__main__":
     main()

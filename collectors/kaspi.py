@@ -27,6 +27,7 @@ def fetch_page(url: str) -> str | None:
         return None
     return response.text
 
+
 def parse_price(text: str) -> int | None:
     """Превращает '150 000 ₸' в 150000. Если цены нет ('Договорная'), возвращает None."""
     digits = "".join(char for char in text if char.isdigit())
