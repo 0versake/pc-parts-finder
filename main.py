@@ -1,0 +1,1 @@
+print("PC Parts Finder запущен")
