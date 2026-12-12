@@ -1,4 +1,4 @@
-from collectors.kaspi import build_search_url, fetch_page
+from collectors.kaspi import build_search_url, fetch_page, parse_listings
 
 CATEGORY = "elektronika"
 CITY = "astana"
@@ -13,7 +13,12 @@ def main():
     if html is None:
         return
 
-    print(f"Готово, длина страницы: {len(html)} символов")
+    listings = parse_listings(html)
+    print(f"Найдено объявлений с ценой: {len(listings)}")
+
+    for item in listings:
+        print(f"{item['price']} ₸ — {item['title']} ({item['city']})")
+        print(f"    {item['url']}")
 
 
 if __name__ == "__main__":
