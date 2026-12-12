@@ -1,4 +1,5 @@
 from collectors.kaspi import build_search_url, fetch_page, parse_listings
+from storage.db import connect, count_listings, save_listings
 
 CATEGORY = "elektronika"
 CITY = "astana"
@@ -20,6 +21,12 @@ def main():
         print(f"{item['price']} ₸ — {item['title']} ({item['city']})")
         print(f"    {item['url']}")
 
+    connection = connect()
+    new_count = save_listings(connection, listings, source="kaspi")
+    total = count_listings(connection)
+    connection.close()
+
+    print(f"Сохранено. Новых: {new_count}, всего в базе: {total}")
 
 if __name__ == "__main__":
     main()
