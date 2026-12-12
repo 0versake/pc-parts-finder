@@ -28,6 +28,13 @@ Python, httpx, BeautifulSoup, SQLite
 5. Установить библиотеки: `pip install -r requirements.txt`
 6. Запустить: `python main.py`
 
+## Тесты
+
+```
+pip install -r requirements-dev.txt
+pytest
+```
+
 ## Лицензия
 
 MIT
